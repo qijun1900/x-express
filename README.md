@@ -4,20 +4,20 @@
 
 ## 项目特性
 
-- ? Express.js 框架
-- ? MongoDB 数据库集成 (数据库名: x-express)
-- ? Mongoose ODM
-- ? 多环境配置支持 (本地/云)
-- ? JWT 身份认证支持
-- ? CORS 跨域支持
-- ? 错误处理中间件
-- ? 健康检查端点
-- ? 优雅关闭处理
-- ? 用户和产品模型示例
-- ? Docker 容器化支持
-- ? Docker Compose 一键部署
-- ? 生产环境配置
-- ? 自动化部署脚本
+-  Express.js 框架
+-  MongoDB 数据库集成 (数据库名: x-express)
+-  Mongoose ODM
+-  多环境配置支持 (本地/云)
+-  JWT 身份认证支持
+-  CORS 跨域支持
+-  错误处理中间件
+-  健康检查端点
+-  优雅关闭处理
+-  用户和产品模型示例
+-  Docker 容器化支持
+-  Docker Compose 一键部署
+-  生产环境配置
+-  自动化部署脚本
 
 ## 项目结构
 
