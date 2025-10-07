@@ -1,0 +1,96 @@
+# 依赖目录
+node_modules
+npm-debug.log*
+
+# 环境文件
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# 日志文件
+logs
+*.log
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 测试覆盖率
+coverage
+.nyc_output
+
+# 缓存目录
+.npm
+.cache
+
+# 可选的npm缓存目录
+.npm
+
+# 可选的eslint缓存
+.eslintcache
+
+# 微缓存
+.microbundle-cache
+
+# Yarn完整性文件
+.yarn-integrity
+
+# dotenv环境变量文件
+.env
+
+# 下一个.js构建输出
+.next
+
+# Nuxt.js构建/生成输出
+.nuxt
+dist
+
+# Gatsby文件
+.cache/
+public
+
+# Vuepress构建输出
+.vuepress/dist
+
+# Serverless目录
+.serverless/
+
+# FuseBox缓存
+.fusebox/
+
+# DynamoDB本地
+.dynamodb/
+
+# TernJS端口文件
+.tern-port
+
+# IDE文件
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git文件
+.git
+.gitignore
+
+# 文档文件
+README.md
+*.md
+
+# Docker文件
+Dockerfile*
+docker-compose*

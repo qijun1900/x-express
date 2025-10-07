@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Express应用服务
+  app:
+    build: .
+    container_name: x-express-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGO_PROVIDER=local
+      - MONGO_LOCAL_HOST=mongodb
+      - MONGO_LOCAL_PORT=27017
+      - MONGO_LOCAL_DATABASE=x-express
+      - JWT_SECRET=x-express-docker-secret-key
+      - JWT_EXPIRES_IN=7d
+      - APP_NAME=x-express
+      - APP_VERSION=1.0.0
+    depends_on:
+      - mongodb
+    networks:
+      - x-express-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MongoDB数据库服务
+  mongodb:
+    image: mongo:6.0
+    container_name: x-express-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password123
+      - MONGO_INITDB_DATABASE=x-express
+    volumes:
+      - mongodb_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - x-express-network
+    restart: unless-stopped
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+# 网络配置
+networks:
+  x-express-network:
+    driver: bridge
+
+# 数据卷配置
+volumes:
+  mongodb_data:
+    driver: local
